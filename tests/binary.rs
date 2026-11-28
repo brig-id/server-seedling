@@ -9,7 +9,6 @@ mod common;
 use std::{
     net::{SocketAddr, TcpListener},
     process::{Command, Stdio},
-    time::Duration,
 };
 
 use common::{TEST_MASTER_KEY, free_port, seedling_bin, wait_until_listening};
