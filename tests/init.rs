@@ -9,7 +9,6 @@ use std::{
     io::{BufRead, BufReader},
     net::SocketAddr,
     process::{Command, Stdio},
-    time::Duration,
 };
 
 use common::{free_port, seedling_bin, wait_until_listening};
