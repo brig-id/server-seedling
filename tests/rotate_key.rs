@@ -48,7 +48,7 @@ async fn start_seedling(
 
     let addr: SocketAddr = format!("127.0.0.1:{port}").parse().unwrap();
     assert!(
-        wait_until_listening(addr, Duration::from_secs(5)),
+        wait_until_listening(addr, common::STARTUP),
         "seedling did not start listening"
     );
     child

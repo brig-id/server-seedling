@@ -99,7 +99,7 @@ fn start(
     let said = child.stderr.take();
 
     let addr: SocketAddr = format!("127.0.0.1:{port}").parse().unwrap();
-    if !wait_until_listening(addr, Duration::from_secs(5)) {
+    if !wait_until_listening(addr, common::STARTUP) {
         // `child` isn't wrapped in `TestServer` yet, so its `Drop` (which
         // would kill it) never runs — without this, a failed startup leaks
         // the orphaned `seedling` process instead of just failing the test.

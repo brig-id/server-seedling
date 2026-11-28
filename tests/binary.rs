@@ -81,7 +81,7 @@ fn valid_config_listens_on_configured_port() {
         .expect("spawn seedling");
 
     let addr: SocketAddr = format!("127.0.0.1:{port}").parse().unwrap();
-    let listening = wait_until_listening(addr, Duration::from_secs(5));
+    let listening = wait_until_listening(addr, common::STARTUP);
 
     child.kill().ok();
     child.wait().ok();
@@ -112,7 +112,7 @@ async fn graceful_shutdown_on_sigterm_exits_cleanly() {
 
     let addr: SocketAddr = format!("127.0.0.1:{port}").parse().unwrap();
     assert!(
-        wait_until_listening(addr, Duration::from_secs(5)),
+        wait_until_listening(addr, common::STARTUP),
         "seedling did not start listening before SIGTERM"
     );
 
@@ -214,8 +214,8 @@ fn healthcheck_passes_and_metrics_count_requests() {
         .expect("spawn seedling");
     let addr: SocketAddr = format!("127.0.0.1:{port}").parse().unwrap();
     let metrics_addr: SocketAddr = format!("127.0.0.1:{metrics_port}").parse().unwrap();
-    assert!(wait_until_listening(addr, Duration::from_secs(5)));
-    assert!(wait_until_listening(metrics_addr, Duration::from_secs(5)));
+    assert!(wait_until_listening(addr, common::STARTUP));
+    assert!(wait_until_listening(metrics_addr, common::STARTUP));
 
     // The probe reads the port from the same variable as the server.
     let status = Command::new(seedling_bin())
@@ -268,7 +268,7 @@ fn rotate_oidc_key_publishes_both_keys() {
             .spawn()
             .expect("spawn seedling");
         let addr: SocketAddr = format!("127.0.0.1:{port}").parse().unwrap();
-        assert!(wait_until_listening(addr, Duration::from_secs(5)));
+        assert!(wait_until_listening(addr, common::STARTUP));
         (child, addr)
     };
     let kids = |addr: SocketAddr| -> Vec<String> {
