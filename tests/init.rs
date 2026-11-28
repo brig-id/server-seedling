@@ -91,10 +91,7 @@ fn fresh_machine() -> Result<(), String> {
                 .map(str::to_owned)
         });
     // Instrumented for coverage, the server starts slowly: a generous wait.
-    let listening = wait_until_listening(
-        SocketAddr::from(([127, 0, 0, 1], port)),
-        Duration::from_secs(60),
-    );
+    let listening = wait_until_listening(SocketAddr::from(([127, 0, 0, 1], port)), common::STARTUP);
     let stopped = server.try_wait().ok().flatten();
     let _ = server.kill();
     let _ = server.wait();

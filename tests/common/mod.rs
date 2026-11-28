@@ -61,6 +61,11 @@ pub fn open_sign_up(db_path: &std::path::Path) {
     );
 }
 
+/// How long a test waits for the server it started to listen. It returns as
+/// soon as the server does: the length only matters on a loaded machine,
+/// where five seconds were not always enough for a start among fifty tests.
+pub const STARTUP: Duration = Duration::from_secs(60);
+
 pub fn wait_until_listening(addr: SocketAddr, timeout: Duration) -> bool {
     let deadline = Instant::now() + timeout;
     while Instant::now() < deadline {
