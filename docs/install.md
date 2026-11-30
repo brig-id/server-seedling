@@ -253,6 +253,26 @@ A new server takes accounts **by invitation**: make invitation links in
 sudo seedling signup open
 ```
 
+### Services that see several identities
+
+Some services work across a person's identities: one inbox for the chats of
+several, a podcast player that keeps what was played in common. Such a
+service learns that the identities it is shown are one person, so your
+server offers it only if you say so:
+
+- `off`: no service sees more than one identity of a person;
+- `approved`: only the services you approve, by their `client_id`
+  (`seedling multi-identity approved --approve <client_id>`);
+- `all`: any, except those you refuse.
+
+Until you choose, it is `off`, and the server says so in its log at each
+start. The guide keeps it off:
+
+<!-- run -->
+```sh
+sudo seedling multi-identity off
+```
+
 ## 7. Connect a website
 
 **Most websites need nothing from you.** A website that describes itself

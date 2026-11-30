@@ -179,6 +179,11 @@ fn init_command(config: Option<&Path>, args: &InitArgs) {
             options.config.display()
         );
     }
+    eprintln!(
+        "\nOne choice is yours before people sign in: which multi-identity services may see \
+         several identities of a person together. `seedling multi-identity off` (none), \
+         `approved` (only those you approve) or `all`. Until you choose, it is off."
+    );
     if systemd {
         eprintln!("\nThen (the last command shows the setup link of the first administrator):\n");
         for line in machine::START_COMMANDS.lines() {

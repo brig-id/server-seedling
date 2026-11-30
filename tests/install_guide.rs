@@ -204,7 +204,14 @@ fn the_shell_is_split_as_a_shell_would() {
 fn every_command_of_the_guide_is_one_seedling_knows() {
     let commands = commands(&blocks(GUIDE));
     // The guide's steps: preparing, opening, registering, and the day to day.
-    for expected in ["init", "signup", "client", "admin", "--version"] {
+    for expected in [
+        "init",
+        "signup",
+        "multi-identity",
+        "client",
+        "admin",
+        "--version",
+    ] {
         assert!(
             commands
                 .iter()
@@ -264,6 +271,7 @@ fn every_block_of_the_guide_is_run_or_excused() {
         "curl -fsS https://",
         "sudo seedling admin link",
         "sudo seedling signup open",
+        "sudo seedling multi-identity off",
         "sudo seedling client add ",
         "sudo systemctl restart seedling",
     ] {
