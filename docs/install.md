@@ -266,7 +266,11 @@ server offers it only if you say so:
 - `all`: any, except those you refuse.
 
 Until you choose, it is `off`, and the server says so in its log at each
-start. The guide keeps it off:
+start. The project publishes signed lists of services to allow and to block
+([brig-id/waymarks](https://github.com/brig-id/waymarks)); you may follow them
+automatically or as suggestions shown in the administration
+(`seedling multi-identity --lists automatic|suggestions|ignored`), and your own
+decisions always win. The guide keeps it all off:
 
 <!-- run -->
 ```sh
