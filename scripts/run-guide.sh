@@ -49,7 +49,16 @@ localhost {
 	respond "ok"
 }
 EOF
-sudo systemctl restart caddy
+# On CI's runners port 443 is sometimes taken at this moment ("address already
+# in use"): a few tries, and who holds it if it stays so.
+for try in 1 2 3 4 5 6; do
+  sudo systemctl restart caddy && break
+  echo "Caddy did not start (try $try). Who listens:"
+  sudo ss -ltnp || true
+  [ "$try" = 6 ] && exit 1
+  sudo systemctl reset-failed caddy || true
+  sleep 5
+done
 # (Where Caddy keeps it depends on how it was packaged.)
 root=""
 for _ in $(seq 1 30); do
